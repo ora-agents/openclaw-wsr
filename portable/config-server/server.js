@@ -53,6 +53,19 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Serve logo from project root
+  if (req.url === '/logo.jpg') {
+    const logoPath = path.join(__dirname, '../../logo.jpg');
+    if (fs.existsSync(logoPath)) {
+      res.writeHead(200, { 'Content-Type': 'image/jpeg' });
+      fs.createReadStream(logoPath).pipe(res);
+    } else {
+      res.writeHead(404);
+      res.end('Not Found');
+    }
+    return;
+  }
+
   // Serve static files
   const filePath = req.url === '/'
     ? path.join(__dirname, 'public/index.html')
